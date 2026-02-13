@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Nedtellingsbar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            width: 400px;
+            height: 40px;
+            border: 2px solid black;
+        }
+
+        .bar {
+            height: 100%;
+            width: 100%;
+            background-color: green;
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Gotchi</h2>
+
+<div class="container">
+    <div class="bar" id="bar"></div>
+</div>
+
+<script>
+    const bar = document.getElementById("bar");
+
+    let width = 100;
+
+    const interval = setInterval(() => {
+        width -= 0.1; 
+
+        if (width <= 0) {
+            width = 0;
+            clearInterval(interval);
+            alert("Gotchi har dratt for å finne en annen eier");
+        }
+
+        bar.style.width = width + "%";
+    }, 100); 
+</script>
+
+</body>
+</html>
